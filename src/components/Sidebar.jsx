@@ -13,6 +13,10 @@ const groups = [
     label: 'AI Agents',
     ids: ['max', 'image-editor', 'social-marketing', 'merchandiser', 'copywriter', 'builder', 'insights'],
   },
+  {
+    label: 'Pippify',
+    ids: ['zoho-voice-recording-announcement'],
+  },
 ];
 
 const bottomIds = ['guardrails'];

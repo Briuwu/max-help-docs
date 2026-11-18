@@ -9,3 +9,4 @@ export { MerchandiserDoc } from './sections/MerchandiserDoc';
 export { CopywriterDoc } from './sections/CopywriterDoc';
 export { BuilderDoc } from './sections/BuilderDoc';
 
+export { ZohoVoiceRecordingDoc } from './sections/ZohoVoiceRecordingDoc';

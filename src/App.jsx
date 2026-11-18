@@ -11,6 +11,7 @@ import {
   Home,
   Search,
   BookOpen,
+  Phone,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -30,6 +31,7 @@ import { CopywriterDoc } from "./docs/sections/CopywriterDoc";
 import { BuilderDoc } from "./docs/sections/BuilderDoc";
 import { MaxInsightsDoc } from "./docs/sections/MaxInsightsDoc";
 import { GuardrailsDoc } from "./docs/sections/GuardrailsDoc";
+import { ZohoVoiceRecordingDoc } from "./docs/sections/ZohoVoiceRecordingDoc";
 
 const tabs = [
   {
@@ -98,10 +100,23 @@ const tabs = [
     iconEl: <ShieldAlert size={16} />,
     keywords: ["safety", "rules", "limits", "plan gated", "restrictions", "best practices"],
   },
+  {
+    id: "zoho-voice-recording-announcement",
+    label: "Zoho Voice Recording Notice",
+    iconEl: <Phone size={16} />,
+    keywords: ["pippify", "zoho voice", "call recording", "announcement", "consent", "recorded call", "privacy"],
+  },
 ];
 
 const App = () => {
-  const [activeTab, setActiveTab] = useState("overview");
+  const [activeTab, setActiveTabState] = useState(() => {
+    const id = window.location.hash.replace("#", "");
+    return tabs.some((t) => t.id === id) ? id : "overview";
+  });
+  const setActiveTab = (id) => {
+    setActiveTabState(id);
+    window.history.replaceState(null, "", "#" + id);
+  };
 
   const renderContent = () => {
     switch (activeTab) {
@@ -127,6 +142,8 @@ const App = () => {
         return <MaxInsightsDoc />;
       case "guardrails":
         return <GuardrailsDoc />;
+      case "zoho-voice-recording-announcement":
+        return <ZohoVoiceRecordingDoc />;
       default:
         return null;
     }
